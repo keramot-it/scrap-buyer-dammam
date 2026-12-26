@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Scrap Buyer Dammam Emblem">
+  <rect width="64" height="64" rx="14" fill="#0B3D32"/>
+  <path d="M32 10L51 21V43L32 54L13 43V21L32 10Z" stroke="#1E7B61" stroke-width="2"/>
+  <path d="M20.5 25.5L32 18.8L43.5 25.5V31.2L32 24.5L20.5 31.2V25.5Z" fill="#FFFFFF"/>
+  <path d="M43.5 38.5L32 45.2L20.5 38.5V32.8L32 39.5L43.5 32.8V38.5Z" fill="#F97316"/>
+  <rect x="28.8" y="28.8" width="6.4" height="6.4" transform="rotate(45 32 32)" fill="#FFFFFF"/>
+</svg>
