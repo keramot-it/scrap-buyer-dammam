@@ -232,6 +232,18 @@ export interface Dictionary {
         title: string;
         description: string;
       }[];
+      sellersEyebrow: string;
+      sellersHeading: string;
+      sellersSubtitle: string;
+      sellersItems: {
+        code: string;
+        title: string;
+        description: string;
+      }[];
+      coverageEyebrow: string;
+      coverageHeading: string;
+      coverageBody: string;
+      coverageCta: string;
       materialsHeading: string;
       materialsBody: string;
       viewMaterialsCta: string;
@@ -248,6 +260,27 @@ export interface Dictionary {
       eyebrow: string;
       heading: string;
       lead: string;
+      detailsEyebrow: string;
+      detailsHeading: string;
+      detailsSubtitle: string;
+      cityDetails: Record<
+        CityId,
+        {
+          summary: string;
+          highlights: string[];
+          ctaLabel: string;
+        }
+      >;
+      checklistEyebrow: string;
+      checklistHeading: string;
+      checklistSubtitle: string;
+      checklistItems: {
+        title: string;
+        description: string;
+      }[];
+      metalsHeading: string;
+      metalsBody: string;
+      metalsCta: string;
     };
     contact: {
       eyebrow: string;
@@ -896,10 +929,39 @@ export const en: Dictionary = {
             'No middlemen or complicated portals — speak or message directly with our team via phone or WhatsApp.',
         },
       ],
-      materialsHeading: 'Explore the Scrap Metals We Purchase',
+      sellersEyebrow: 'WHO WE WORK WITH',
+      sellersHeading: 'Who Sells Scrap Metal to Scrap Buyer Dammam?',
+      sellersSubtitle:
+        'We welcome scrap metal inquiries of different sizes across Dammam, Jubail, and Al Ahsa — from leftover metal pieces to sorted workshop offcuts.',
+      sellersItems: [
+        {
+          code: '01',
+          title: 'Individuals & Property Owners',
+          description:
+            'Selling leftover iron, aluminum frames, copper pipes, brass plumbing fittings, or assorted household metal scrap? Send clear photos on WhatsApp to ask about pricing.',
+        },
+        {
+          code: '02',
+          title: 'Workshops & Metal Fabricators',
+          description:
+            'Metal workshops generating clean steel offcuts, stainless steel sheets, aluminum profiles, copper wire remnants, or brass turnings can contact us directly to discuss available pricing.',
+        },
+        {
+          code: '03',
+          title: 'Contractors & Site Teams',
+          description:
+            'Have leftover structural steel, rebar cutoffs, heavy iron sections, or non-ferrous scrap from project sites in Dammam, Jubail, or Al Ahsa? Share your material details and location with our team.',
+        },
+      ],
+      coverageEyebrow: 'REGIONAL COVERAGE',
+      coverageHeading: 'Serving Dammam, Jubail & Al Ahsa',
+      coverageBody:
+        'Based in Dammam, Saudi Arabia, our team handles scrap metal inquiries from customers across Dammam, Jubail, and Al Ahsa. View our Service Areas page to start a city-specific WhatsApp inquiry.',
+      coverageCta: 'Explore Service Areas',
+      materialsHeading: 'Scrap Metals We Purchase',
       materialsBody:
-        'Browse our confirmed metal categories to see common forms and prepare your WhatsApp inquiry.',
-      viewMaterialsCta: 'View What We Buy',
+        'Browse our confirmed scrap metal categories below to review common forms and prepare your WhatsApp inquiry.',
+      viewMaterialsCta: 'View All Categories',
     },
     whatWeBuy: {
       eyebrow: 'SCRAP METAL CATEGORIES',
@@ -915,6 +977,72 @@ export const en: Dictionary = {
       eyebrow: 'SERVICE AREAS',
       heading: 'Serving Dammam, Jubail & Al Ahsa',
       lead: 'Based in Dammam, Saudi Arabia, Scrap Buyer Dammam works with scrap metal sellers across three Eastern Province cities.',
+      detailsEyebrow: 'CITY-BY-CITY OVERVIEW',
+      detailsHeading: 'Local Scrap Metal Buying Across Three Cities',
+      detailsSubtitle:
+        'Whether you are in Dammam, Jubail, or Al Ahsa, you can reach our team directly by phone or WhatsApp to discuss your scrap metal and request a competitive price.',
+      cityDetails: {
+        dammam: {
+          summary:
+            'Dammam is our home base in Saudi Arabia. We buy iron, copper, aluminum, steel, stainless steel, brass, and other metal scrap from individuals, workshops, and contractors across Dammam.',
+          highlights: [
+            'Primary base of Scrap Buyer Dammam in Saudi Arabia',
+            'Purchases all 7 confirmed ferrous and non-ferrous metal scrap categories',
+            'Direct phone and WhatsApp communication to discuss pricing and next steps',
+          ],
+          ctaLabel: 'WhatsApp for Dammam',
+        },
+        jubail: {
+          summary:
+            'We welcome scrap metal inquiries from customers across Jubail. Whether you have structural steel, heavy iron, stainless steel, copper wire, aluminum extrusions, or brass fittings, reach out with photos for a price inquiry.',
+          highlights: [
+            'Ferrous metals: heavy iron, structural steel, rebar cutoffs, and stainless steel',
+            'Non-ferrous metals: bare copper, aluminum profiles, brass valves, and other metals',
+            'Share your Jubail location, photos, and approximate weight directly on WhatsApp',
+          ],
+          ctaLabel: 'WhatsApp for Jubail',
+        },
+        'al-ahsa': {
+          summary:
+            'Looking to sell scrap metal in Al Ahsa? Contact Scrap Buyer Dammam directly to share photos and details of your iron, copper, aluminum, steel, stainless steel, brass, or mixed metal scrap.',
+          highlights: [
+            'Open to individual sellers, workshops, and site scrap inquiries in Al Ahsa',
+            'Competitive prices aligned with metal type, condition, quantity, and market rates',
+            'Straightforward phone and WhatsApp inquiry process with no middlemen',
+          ],
+          ctaLabel: 'WhatsApp for Al Ahsa',
+        },
+      },
+      checklistEyebrow: 'BEFORE YOU CONTACT US',
+      checklistHeading: 'Helpful Details to Share in Your Inquiry',
+      checklistSubtitle:
+        'Sharing a few clear details upfront helps our team understand your scrap metal and give you a more relevant price discussion.',
+      checklistItems: [
+        {
+          title: 'Your City',
+          description:
+            'Let us know whether your scrap metal is located in Dammam, Jubail, or Al Ahsa.',
+        },
+        {
+          title: 'Clear Daylight Photos',
+          description:
+            'Take one wide photo showing the overall quantity and one close-up showing the metal condition.',
+        },
+        {
+          title: 'Type of Scrap Metal',
+          description:
+            'Mention whether it is iron, copper, aluminum, steel, stainless steel, brass, or mixed scrap metal.',
+        },
+        {
+          title: 'Approximate Quantity',
+          description:
+            'Share an estimated weight in kilograms or tons if known — or let us know if you are unsure.',
+        },
+      ],
+      metalsHeading: 'Scrap Metals Purchased in Dammam, Jubail & Al Ahsa',
+      metalsBody:
+        'Select any material below to learn about accepted forms, pricing factors, and preparation tips before contacting our team.',
+      metalsCta: 'Explore All Scrap Categories',
     },
     contact: {
       eyebrow: 'CONTACT US',
