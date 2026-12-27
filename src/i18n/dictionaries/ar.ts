@@ -598,6 +598,7 @@ export const ar: Dictionary = {
     contactHeading: 'التواصل ومناطق الخدمة',
     rightsReserved: 'جميع الحقوق محفوظة.',
     serviceAreasLabel: 'مناطق الخدمة',
+    developedBy: 'تصميم وتطوير',
   },
   pages: {
     about: {

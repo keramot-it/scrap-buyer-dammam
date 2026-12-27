@@ -60,6 +60,10 @@ export const BUSINESS_CONFIG = {
   whatsappNumber: '966557615090',
   whatsappBaseUrl: 'https://wa.me/966557615090',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596990405202',
+  developerCredit: {
+    name: 'Tasken Lab',
+    url: 'https://taskenlab.com/',
+  },
   serviceAreas: [
     {
       id: 'dammam',

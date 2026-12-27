@@ -209,10 +209,33 @@ export function Footer({ locale, dict }: FooterProps) {
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
-          <p className="text-xs text-white/65">
-            © {currentYear} {BUSINESS_CONFIG.businessName[locale]}.{' '}
-            {dict.footer.rightsReserved}
-          </p>
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3.5 sm:gap-y-1">
+            <p className="text-xs text-white/65">
+              © {currentYear} {BUSINESS_CONFIG.businessName[locale]}.{' '}
+              {dict.footer.rightsReserved}
+            </p>
+            <span
+              className="hidden text-white/25 sm:inline"
+              aria-hidden="true"
+            >
+              |
+            </span>
+            <p className="text-xs text-white/65">
+              {dict.footer.developedBy}{' '}
+              <a
+                href={BUSINESS_CONFIG.developerCredit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-white/90 underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-orange-soft hover:decoration-brand-orange-soft"
+              >
+                <span dir="ltr">{BUSINESS_CONFIG.developerCredit.name}</span>
+                <ExternalLink
+                  className="h-3 w-3 shrink-0 opacity-75 rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <LanguageSwitcher

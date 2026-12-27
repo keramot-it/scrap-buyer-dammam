@@ -226,6 +226,7 @@ export interface Dictionary {
     contactHeading: string;
     rightsReserved: string;
     serviceAreasLabel: string;
+    developedBy: string;
   };
   pages: {
     about: {
@@ -912,6 +913,7 @@ export const en: Dictionary = {
     contactHeading: 'Contact & Coverage',
     rightsReserved: 'All rights reserved.',
     serviceAreasLabel: 'Service Areas',
+    developedBy: 'Designed & Developed by',
   },
   pages: {
     about: {
