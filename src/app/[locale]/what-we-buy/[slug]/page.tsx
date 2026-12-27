@@ -19,7 +19,11 @@ import {
 } from '@/config/business';
 import { i18n, isValidLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { getMaterialWhatsAppUrl } from '@/lib/whatsapp';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { WhatsAppQuoteForm } from '@/components/WhatsAppQuoteForm';
@@ -99,7 +103,7 @@ export default async function MaterialDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       {/* Material Hero Header */}

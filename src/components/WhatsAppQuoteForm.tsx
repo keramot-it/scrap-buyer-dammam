@@ -104,18 +104,14 @@ export function WhatsAppQuoteForm({
 
     const url = buildWhatsAppUrl(formattedMessage);
     setReadyUrl(url);
-
-    const opened = window.open(url, '_blank');
-    if (opened) {
-      opened.opener = null;
-    }
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <section
       id="quote-form"
       aria-labelledby={`${idPrefix}-heading`}
-      className="border-t border-brand-border bg-white py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 border-t border-brand-border bg-white py-16 sm:py-20 lg:scroll-mt-32 lg:py-24"
     >
       <div className="container-site">
         <div className="overflow-hidden rounded-panel border border-brand-border bg-white shadow-elevated">
@@ -198,7 +194,7 @@ export function WhatsAppQuoteForm({
                       if (readyUrl) setReadyUrl(null);
                     }}
                     placeholder={f.namePlaceholder}
-                    className="mt-1.5 block min-h-[48px] w-full rounded-industrial border border-brand-border bg-brand-offwhite/60 px-4 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                    className="mt-1.5 block min-h-[48px] w-full rounded-industrial border border-brand-input-border bg-brand-offwhite/60 px-4 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
                   />
                 </div>
 
@@ -242,7 +238,7 @@ export function WhatsAppQuoteForm({
                           'h-12 w-full appearance-none rounded-industrial border bg-brand-offwhite/60 ps-4 pe-10 text-sm text-brand-charcoal transition-colors focus:bg-white focus:outline-none focus:ring-2',
                           errors.scrapType
                             ? 'border-red-600 focus:border-red-600 focus:ring-red-600/20'
-                            : 'border-brand-border focus:border-brand-green focus:ring-brand-green/20'
+                            : 'border-brand-input-border focus:border-brand-green focus:ring-brand-green/20'
                         )}
                       >
                         <option value="">{f.scrapTypePlaceholder}</option>
@@ -307,7 +303,7 @@ export function WhatsAppQuoteForm({
                           'h-12 w-full appearance-none rounded-industrial border bg-brand-offwhite/60 ps-4 pe-10 text-sm text-brand-charcoal transition-colors focus:bg-white focus:outline-none focus:ring-2',
                           errors.city
                             ? 'border-red-600 focus:border-red-600 focus:ring-red-600/20'
-                            : 'border-brand-border focus:border-brand-green focus:ring-brand-green/20'
+                            : 'border-brand-input-border focus:border-brand-green focus:ring-brand-green/20'
                         )}
                       >
                         <option value="">{f.cityPlaceholder}</option>
@@ -361,7 +357,7 @@ export function WhatsAppQuoteForm({
                       }}
                       placeholder={f.quantityPlaceholder}
                       disabled={unit === 'unsure'}
-                      className="mt-1.5 block min-h-[48px] w-full rounded-industrial border border-brand-border bg-brand-offwhite/60 px-4 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20 disabled:cursor-not-allowed disabled:opacity-55"
+                      className="mt-1.5 block min-h-[48px] w-full rounded-industrial border border-brand-input-border bg-brand-offwhite/60 px-4 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20 disabled:cursor-not-allowed disabled:opacity-55"
                     />
                   </div>
 
@@ -383,7 +379,7 @@ export function WhatsAppQuoteForm({
                           if (next === 'unsure') setQuantity('');
                           if (readyUrl) setReadyUrl(null);
                         }}
-                        className="h-12 w-full appearance-none rounded-industrial border border-brand-border bg-brand-offwhite/60 ps-4 pe-10 text-sm text-brand-charcoal transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                        className="h-12 w-full appearance-none rounded-industrial border border-brand-input-border bg-brand-offwhite/60 ps-4 pe-10 text-sm text-brand-charcoal transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
                       >
                         <option value="kg">{f.units.kg}</option>
                         <option value="ton">{f.units.ton}</option>
@@ -420,7 +416,7 @@ export function WhatsAppQuoteForm({
                       if (readyUrl) setReadyUrl(null);
                     }}
                     placeholder={f.messagePlaceholder}
-                    className="mt-1.5 block w-full rounded-industrial border border-brand-border bg-brand-offwhite/60 px-4 py-3 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                    className="mt-1.5 block w-full rounded-industrial border border-brand-input-border bg-brand-offwhite/60 px-4 py-3 text-sm text-brand-charcoal placeholder:text-brand-muted transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
                   />
                 </div>
 
@@ -471,7 +467,10 @@ export function WhatsAppQuoteForm({
                       className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-industrial bg-brand-green px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-green-mid"
                     >
                       <span>{f.whatsappReadyCta}</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ExternalLink
+                        className="h-3.5 w-3.5 rtl:-scale-x-100"
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 )}

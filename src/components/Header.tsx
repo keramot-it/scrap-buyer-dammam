@@ -166,6 +166,7 @@ export function Header({ locale, dict }: HeaderProps) {
             >
               <Link
                 href={base}
+                aria-current={isActive(base, true) ? 'page' : undefined}
                 className={cn(
                   'rounded-industrial px-3.5 py-2 text-sm font-semibold transition-colors',
                   isActive(base, true)
@@ -178,6 +179,7 @@ export function Header({ locale, dict }: HeaderProps) {
 
               <Link
                 href={`${base}/about`}
+                aria-current={isActive(`${base}/about`) ? 'page' : undefined}
                 className={cn(
                   'rounded-industrial px-3.5 py-2 text-sm font-semibold transition-colors',
                   isActive(`${base}/about`)
@@ -206,6 +208,9 @@ export function Header({ locale, dict }: HeaderProps) {
                 <div className="inline-flex items-center">
                   <Link
                     href={`${base}/what-we-buy`}
+                    aria-current={
+                      pathname === `${base}/what-we-buy` ? 'page' : undefined
+                    }
                     className={cn(
                       'inline-flex items-center gap-1 rounded-industrial px-3.5 py-2 text-sm font-semibold transition-colors',
                       isActive(`${base}/what-we-buy`)
@@ -292,6 +297,9 @@ export function Header({ locale, dict }: HeaderProps) {
 
               <Link
                 href={`${base}/service-areas`}
+                aria-current={
+                  isActive(`${base}/service-areas`) ? 'page' : undefined
+                }
                 className={cn(
                   'rounded-industrial px-3.5 py-2 text-sm font-semibold transition-colors',
                   isActive(`${base}/service-areas`)
@@ -304,6 +312,7 @@ export function Header({ locale, dict }: HeaderProps) {
 
               <Link
                 href={`${base}/contact`}
+                aria-current={isActive(`${base}/contact`) ? 'page' : undefined}
                 className={cn(
                   'rounded-industrial px-3.5 py-2 text-sm font-semibold transition-colors',
                   isActive(`${base}/contact`)

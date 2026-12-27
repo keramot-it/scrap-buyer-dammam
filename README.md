@@ -79,15 +79,35 @@ npm run start
 
 ---
 
-## Deployment (Vercel or Compatible Hosting)
+## Deployment
+
+### Cloudflare Workers (Recommended — Configured with `vinext` + `cf`)
+
+This project is pre-configured for **Cloudflare Workers** via [cloudflare.config.ts](cloudflare.config.ts) and [vite.config.ts](vite.config.ts) with Workers Logs & Traces enabled:
+
+```bash
+# Build the Cloudflare Worker bundle
+pnpm run build:vinext
+
+# Preview locally in Cloudflare workerd
+pnpm run start:vinext
+
+# Deploy to Cloudflare Workers
+pnpm run deploy:vinext
+```
+
+You can also connect the GitHub repository (`keramot-it/scrap-buyer-dammam`) directly to **Cloudflare Workers Builds** with:
+- **Build command:** `pnpm run build:vinext`
+- **Deploy command:** `npx cf deploy`
+- **Environment variable:** `NEXT_PUBLIC_SITE_URL=https://scrap-buyer-dammam.keramot-it.workers.dev` (or your custom domain)
+
+### Vercel or Compatible Node.js Hosting
 
 1. Push this repository to GitHub, GitLab, or Bitbucket.
 2. Import the repository into [Vercel](https://vercel.com) (Next.js App Router is auto-detected).
 3. In **Project Settings → Environment Variables**, add:
    - `NEXT_PUBLIC_SITE_URL` = your live HTTPS domain (for example `https://yourdomain.com`, without a trailing slash). This automatically updates canonical URLs, `hreflang`, Open Graph URLs, `sitemap.xml`, `robots.txt`, and JSON-LD structured data.
 4. Deploy. All primary pages and material detail pages are pre-rendered statically at build time (`SSG`) for fast global CDN delivery.
-
-*(This project also works on any Node.js hosting platform supporting `next build` + `next start`, such as Cloudflare, Netlify, Railway, or a Docker container.)*
 
 ---
 

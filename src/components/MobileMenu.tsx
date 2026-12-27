@@ -125,7 +125,11 @@ export function MobileMenu({
         className="fixed inset-y-0 end-0 flex w-full max-w-[360px] flex-col bg-white shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-brand-border px-5 py-4">
-          <Link href={base} onClick={onClose}>
+          <Link
+            href={base}
+            onClick={onClose}
+            aria-label={BUSINESS_CONFIG.businessName[locale]}
+          >
             <Logo locale={locale} variant="dark" compact />
           </Link>
           <button
@@ -149,6 +153,9 @@ export function MobileMenu({
                 <Link
                   href={item.href}
                   onClick={onClose}
+                  aria-current={
+                    isActive(item.href, item.exact) ? 'page' : undefined
+                  }
                   className={cn(
                     'flex min-h-[48px] items-center rounded-industrial px-3.5 text-base font-semibold transition-colors',
                     isActive(item.href, item.exact)
@@ -167,6 +174,9 @@ export function MobileMenu({
                   <Link
                     href={`${base}/what-we-buy`}
                     onClick={onClose}
+                    aria-current={
+                      pathname === `${base}/what-we-buy` ? 'page' : undefined
+                    }
                     className={cn(
                       'flex min-h-[48px] flex-1 items-center px-3.5 text-base font-semibold',
                       pathname?.startsWith(`${base}/what-we-buy`)
@@ -231,6 +241,9 @@ export function MobileMenu({
                 <Link
                   href={item.href}
                   onClick={onClose}
+                  aria-current={
+                    isActive(item.href, item.exact) ? 'page' : undefined
+                  }
                   className={cn(
                     'flex min-h-[48px] items-center rounded-industrial px-3.5 text-base font-semibold transition-colors',
                     isActive(item.href, item.exact)

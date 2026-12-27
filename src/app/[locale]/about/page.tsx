@@ -6,7 +6,11 @@ import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Phone } from 'lucide-r
 import { BUSINESS_CONFIG, SITE_URL } from '@/config/business';
 import { isValidLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ContactCTA } from '@/components/ContactCTA';
@@ -50,7 +54,7 @@ export default async function AboutPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       {/* Page Header Band */}

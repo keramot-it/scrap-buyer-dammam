@@ -4,7 +4,11 @@ import { Info } from 'lucide-react';
 import { SITE_URL } from '@/config/business';
 import { isValidLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { MaterialShowcase } from '@/components/MaterialShowcase';
 import { WhatsAppQuoteForm } from '@/components/WhatsAppQuoteForm';
@@ -47,7 +51,7 @@ export default async function WhatWeBuyPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <section className="bg-brand-charcoal bg-industrial-grid-dark py-14 text-white sm:py-20">

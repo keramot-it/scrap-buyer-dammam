@@ -107,6 +107,10 @@ export function buildOrganizationJsonLd(locale: Locale) {
   };
 }
 
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export function buildBreadcrumbJsonLd(
   items: { name: string; url: string }[]
 ) {

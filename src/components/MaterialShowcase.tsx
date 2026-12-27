@@ -37,7 +37,7 @@ export function MaterialShowcase({
     <section
       id="materials"
       aria-labelledby="materials-heading"
-      className="bg-brand-offwhite py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 bg-brand-offwhite py-16 sm:py-20 lg:scroll-mt-32 lg:py-24"
     >
       <div className="container-site">
         <Reveal>
@@ -100,7 +100,7 @@ export function MaterialShowcase({
           <Reveal delay={0.1}>
             <div
               id="other-metals"
-              className="mt-8 overflow-hidden rounded-panel border border-brand-green bg-brand-green text-white shadow-subtle"
+              className="mt-8 scroll-mt-24 overflow-hidden rounded-panel border border-brand-green bg-brand-green text-white shadow-subtle lg:scroll-mt-32"
             >
               <div className="grid grid-cols-1 items-center lg:grid-cols-12">
                 <div className="relative h-56 w-full lg:col-span-5 lg:h-full lg:min-h-[240px]">

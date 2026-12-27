@@ -23,7 +23,11 @@ export function Footer({ locale, dict }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href={base} className="inline-block">
+            <Link
+              href={base}
+              aria-label={BUSINESS_CONFIG.businessName[locale]}
+              className="inline-block"
+            >
               <Logo locale={locale} variant="light" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-white/75">
@@ -168,7 +172,7 @@ export function Footer({ locale, dict }: FooterProps) {
                   className="group flex items-start gap-3 text-white/85 transition-colors hover:text-white"
                 >
                   <ExternalLink
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange-soft"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange-soft rtl:-scale-x-100"
                     aria-hidden="true"
                   />
                   <span>

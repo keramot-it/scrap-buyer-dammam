@@ -23,6 +23,7 @@ const config: Config = {
           text: '#14251F',
           muted: '#52635D',
           border: '#DFE7E2',
+          'input-border': '#758881',
         },
       },
       fontFamily: {

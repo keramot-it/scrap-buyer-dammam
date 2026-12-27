@@ -53,11 +53,13 @@ export function middleware(request: NextRequest) {
 
   if (firstSegment && isValidLocale(firstSegment)) {
     const response = NextResponse.next();
-    response.cookies.set(LOCALE_COOKIE, firstSegment, {
-      path: '/',
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: 'lax',
-    });
+    if (request.cookies.get(LOCALE_COOKIE)?.value !== firstSegment) {
+      response.cookies.set(LOCALE_COOKIE, firstSegment, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: 'lax',
+      });
+    }
     return response;
   }
 

@@ -41,7 +41,14 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-orange;
+    outline: 2px solid #0B3D32;
+    outline-offset: 2px;
+  }
+
+  .bg-brand-charcoal :focus-visible,
+  .bg-brand-green :focus-visible,
+  [class*='bg-brand-charcoal/'] :focus-visible {
+    outline-color: #FFFFFF;
   }
 }
 

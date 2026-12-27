@@ -65,7 +65,7 @@ export function FAQ({ dict }: FAQProps) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-brand-border bg-white py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 border-t border-brand-border bg-white py-16 sm:py-20 lg:scroll-mt-32 lg:py-24"
     >
       <div className="container-site">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

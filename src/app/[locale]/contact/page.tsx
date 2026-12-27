@@ -4,7 +4,11 @@ import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG, SITE_URL } from '@/config/business';
 import { isValidLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { WhatsAppQuoteForm } from '@/components/WhatsAppQuoteForm';
@@ -48,7 +52,7 @@ export default async function ContactPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <section className="bg-brand-charcoal bg-industrial-grid-dark py-14 text-white sm:py-20">
@@ -162,7 +166,10 @@ export default async function ContactPage({
               className="inline-flex min-h-[42px] items-center gap-2 rounded-industrial border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white sm:text-sm"
             >
               <span>{dict.common.visitFacebook}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <ExternalLink
+                className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

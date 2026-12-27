@@ -4,7 +4,7 @@ import { Manrope, Tajawal } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { getDirection, i18n, isValidLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { buildOrganizationJsonLd } from '@/lib/seo';
+import { buildOrganizationJsonLd, serializeJsonLd } from '@/lib/seo';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
@@ -92,7 +92,7 @@ export default async function LocaleLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
 
         <Header locale={locale} dict={dict} />

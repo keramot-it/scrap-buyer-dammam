@@ -14,7 +14,7 @@ export function ServiceAreas({ locale, dict }: ServiceAreasProps) {
     <section
       id="service-areas"
       aria-labelledby="service-areas-heading"
-      className="relative overflow-hidden bg-brand-green bg-industrial-grid-dark py-16 text-white sm:py-20 lg:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-brand-green bg-industrial-grid-dark py-16 text-white sm:py-20 lg:scroll-mt-32 lg:py-24"
     >
       <div className="container-site">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
