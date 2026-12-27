@@ -1,0 +1,5 @@
+# Static asset caching is managed dynamically by src/worker.ts so only 2xx
+# responses receive immutable caching and 404 responses are never cached.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

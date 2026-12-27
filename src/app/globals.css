@@ -6,6 +6,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: reduce) {
