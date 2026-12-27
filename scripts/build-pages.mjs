@@ -100,7 +100,7 @@ function renderNotFoundHtml(locale) {
     <p>\${body}</p>
     <div class="actions">
       <a class="primary" href="/\${locale}">\${backHome}</a>
-      <a class="accent" href="https://wa.me/966556128390?text=\${waText}" target="_blank" rel="noopener noreferrer">\${contact}</a>
+      <a class="accent" href="https://wa.me/966557615090?text=\${waText}" target="_blank" rel="noopener noreferrer">\${contact}</a>
     </div>
   </main>
 </body>

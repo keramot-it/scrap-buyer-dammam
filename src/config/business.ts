@@ -54,11 +54,11 @@ export const BUSINESS_CONFIG = {
     en: 'Dammam, Saudi Arabia',
     ar: 'الدمام، المملكة العربية السعودية',
   },
-  phoneNumber: '+966556128390',
-  displayPhoneNumber: '+966 55 612 8390',
-  telHref: 'tel:+966556128390',
-  whatsappNumber: '966556128390',
-  whatsappBaseUrl: 'https://wa.me/966556128390',
+  phoneNumber: '+966557615090',
+  displayPhoneNumber: '+966 55 761 5090',
+  telHref: 'tel:+966557615090',
+  whatsappNumber: '966557615090',
+  whatsappBaseUrl: 'https://wa.me/966557615090',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596990405202',
   serviceAreas: [
     {

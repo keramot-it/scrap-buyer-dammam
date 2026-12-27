@@ -10,7 +10,7 @@ Built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **Lucid
 
 - **Full Bilingual Internationalization (`/en` & `/ar`)**
   - Dedicated English (`lang="en" dir="ltr"`) and Saudi-appropriate Arabic (`lang="ar" dir="rtl"`) routes with automatic locale persistence (`SBD_LOCALE` cookie) and route-preserving language switching.
-  - Logical CSS properties (`ps-*`, `pe-*`, `start-*`, `end-*`), RTL-mirrored icons/hero composition, and LTR-locked phone numbers (`+966 55 612 8390`) inside Arabic layouts.
+  - Logical CSS properties (`ps-*`, `pe-*`, `start-*`, `end-*`), RTL-mirrored icons/hero composition, and LTR-locked phone numbers (`+966 55 761 5090`) inside Arabic layouts.
 - **Complete Page Architecture (22 Statically Generated Bilingual Pages + SEO Routes)**
   - Home (`/en`, `/ar`)
   - About Us (`/en/about`, `/ar/about`)

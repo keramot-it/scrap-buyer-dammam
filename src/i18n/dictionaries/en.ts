@@ -321,7 +321,7 @@ export const en: Dictionary = {
       'Scrap Buyer Dammam purchases scrap metal from customers in Dammam, Jubail, and Al Ahsa in Saudi Arabia. Reach our team directly by phone or WhatsApp.',
     contactTitle: 'Contact Scrap Buyer Dammam | Request a Scrap Metal Quote',
     contactDescription:
-      'Contact Scrap Buyer Dammam by phone at +966 55 612 8390 or via WhatsApp to share your scrap metal details, location, and request a competitive price.',
+      'Contact Scrap Buyer Dammam by phone at +966 55 761 5090 or via WhatsApp to share your scrap metal details, location, and request a competitive price.',
     notFoundTitle: 'Page Not Found | Scrap Buyer Dammam',
     keywords: [
       'Scrap Buyer Dammam',
@@ -859,7 +859,7 @@ export const en: Dictionary = {
       {
         question: 'How can I request a scrap metal price?',
         answer:
-          'You can call us directly at +966 55 612 8390, message us on WhatsApp, or use our WhatsApp quote form on this website to share your metal type, approximate quantity, and city.',
+          'You can call us directly at +966 55 761 5090, message us on WhatsApp, or use our WhatsApp quote form on this website to share your metal type, approximate quantity, and city.',
       },
       {
         question: 'Can I send pictures of my scrap through WhatsApp?',
@@ -874,7 +874,7 @@ export const en: Dictionary = {
       {
         question: 'How can I contact Scrap Buyer Dammam?',
         answer:
-          'You can reach our team directly by phone at +966 55 612 8390 or start a WhatsApp chat at wa.me/966556128390 to ask about your scrap metal and next steps.',
+          'You can reach our team directly by phone at +966 55 761 5090 or start a WhatsApp chat at wa.me/966557615090 to ask about your scrap metal and next steps.',
       },
     ],
   },
