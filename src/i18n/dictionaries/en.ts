@@ -156,6 +156,14 @@ export interface Dictionary {
     whatsappReadyBody: string;
     whatsappReadyCta: string;
     photoTip: string;
+    summaryMetalsLabel: string;
+    summaryMetalsValue: string;
+    summaryAreasLabel: string;
+    summaryAreasValue: string;
+    livePreviewLabel: string;
+    livePreviewEmptyScrap: string;
+    livePreviewEmptyCity: string;
+    livePreviewEmptyQty: string;
     directCallHeading: string;
     directCallSub: string;
     errors: {
@@ -747,6 +755,15 @@ export const en: Dictionary = {
     whatsappReadyCta: 'Open Prepared WhatsApp Chat',
     photoTip:
       'Have photos of your scrap? You can attach them directly inside the WhatsApp chat after it opens.',
+    summaryMetalsLabel: 'Metals Purchased',
+    summaryMetalsValue:
+      'Iron, Copper, Aluminum, Steel, Stainless Steel, Brass & Other Metals',
+    summaryAreasLabel: 'Service Areas',
+    summaryAreasValue: 'Dammam, Jubail & Al Ahsa',
+    livePreviewLabel: 'Prepared WhatsApp Summary',
+    livePreviewEmptyScrap: 'Select a scrap metal',
+    livePreviewEmptyCity: 'Select your city',
+    livePreviewEmptyQty: 'Optional (kg / ton)',
     directCallHeading: 'Prefer to speak by phone?',
     directCallSub: 'Call our team directly to discuss your scrap metal.',
     errors: {

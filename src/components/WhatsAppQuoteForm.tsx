@@ -8,6 +8,8 @@ import {
   ChevronDown,
   ExternalLink,
   Info,
+  Layers,
+  MapPin,
   MessageCircle,
   Phone,
 } from 'lucide-react';
@@ -55,6 +57,23 @@ export function WhatsAppQuoteForm({
   const cityRef = useRef<HTMLSelectElement>(null);
 
   const f = dict.quoteForm;
+
+  const selectedCategoryObj = BUSINESS_CONFIG.scrapCategories.find(
+    (c) => c.id === scrapType
+  );
+  const selectedCityObj = BUSINESS_CONFIG.serviceAreas.find(
+    (c) => c.id === city
+  );
+  const previewScrap = selectedCategoryObj
+    ? dict.materials[selectedCategoryObj.id].name
+    : null;
+  const previewCity = selectedCityObj ? selectedCityObj.name[locale] : null;
+  const previewQty =
+    unit === 'unsure'
+      ? f.units.unsure
+      : quantity.trim()
+        ? `${quantity.trim()} ${f.units[unit]}`
+        : null;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -132,17 +151,100 @@ export function WhatsAppQuoteForm({
                   {f.subtitle}
                 </p>
 
-                {/* Honest WhatsApp Photo Attachment Tip */}
-                <div className="mt-7 rounded-industrial border border-white/15 bg-brand-charcoal/35 p-4">
+                {/* Confirmed Coverage & Photo Attachment Summary */}
+                <div className="mt-6 space-y-3 rounded-industrial border border-white/15 bg-brand-charcoal/35 p-4 sm:p-5">
                   <div className="flex items-start gap-3">
-                    <Camera
-                      className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange-soft"
+                    <Layers
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange-soft"
                       aria-hidden="true"
                     />
-                    <p className="text-xs leading-relaxed text-white/90 sm:text-sm">
+                    <div className="text-xs leading-relaxed sm:text-sm">
+                      <p className="font-bold text-white">
+                        {f.summaryMetalsLabel}
+                      </p>
+                      <p className="mt-0.5 text-white/80">
+                        {f.summaryMetalsValue}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-3 flex items-start gap-3">
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange-soft"
+                      aria-hidden="true"
+                    />
+                    <div className="text-xs leading-relaxed sm:text-sm">
+                      <p className="font-bold text-white">
+                        {f.summaryAreasLabel}
+                      </p>
+                      <p className="mt-0.5 text-white/80">
+                        {f.summaryAreasValue}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-3 flex items-start gap-3">
+                    <Camera
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange-soft"
+                      aria-hidden="true"
+                    />
+                    <p className="text-xs leading-relaxed text-white/85 sm:text-sm">
                       {f.photoTip}
                     </p>
                   </div>
+                </div>
+
+                {/* Live Prepared WhatsApp Inquiry Preview */}
+                <div className="mt-5 rounded-industrial border border-white/15 bg-brand-charcoal/55 p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange-soft">
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{f.livePreviewLabel}</span>
+                    </span>
+                    <span className="text-[11px] font-semibold text-white/75">
+                      {dict.common.whatsappLabel}
+                    </span>
+                  </div>
+
+                  <dl className="mt-3 space-y-2 text-xs sm:text-sm">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="text-white/65 shrink-0">
+                        {f.scrapTypeLabel}:
+                      </dt>
+                      <dd
+                        className={cn(
+                          'text-end font-semibold',
+                          previewScrap ? 'text-white' : 'text-white/70'
+                        )}
+                      >
+                        {previewScrap ?? f.livePreviewEmptyScrap}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="text-white/65 shrink-0">{f.cityLabel}:</dt>
+                      <dd
+                        className={cn(
+                          'text-end font-semibold',
+                          previewCity ? 'text-white' : 'text-white/70'
+                        )}
+                      >
+                        {previewCity ?? f.livePreviewEmptyCity}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="text-white/65 shrink-0">
+                        {f.quantityLabel}:
+                      </dt>
+                      <dd
+                        className={cn(
+                          'text-end font-semibold',
+                          previewQty ? 'text-white' : 'text-white/70'
+                        )}
+                      >
+                        {previewQty ?? f.livePreviewEmptyQty}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
               </div>
 

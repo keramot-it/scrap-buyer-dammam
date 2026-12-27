@@ -441,6 +441,15 @@ export const ar: Dictionary = {
     whatsappReadyCta: 'فتح محادثة واتساب الجاهزة',
     photoTip:
       'هل لديك صور للخردة؟ يمكنك إرفاق الصور مباشرة داخل محادثة واتساب بعد فتحها.',
+    summaryMetalsLabel: 'المعادن التي نشتريها',
+    summaryMetalsValue:
+      'الحديد، النحاس، الألمنيوم، الفولاذ، الستانلس ستيل، النحاس الأصفر وغيرها',
+    summaryAreasLabel: 'مناطق الخدمة',
+    summaryAreasValue: 'الدمام، الجبيل والأحساء',
+    livePreviewLabel: 'ملخص رسالة واتساب الجاهزة',
+    livePreviewEmptyScrap: 'اختر نوع المعدن',
+    livePreviewEmptyCity: 'اختر مدينتك',
+    livePreviewEmptyQty: 'اختياري (كجم / طن)',
     directCallHeading: 'تفضّل التواصل بالاتصال الهاتفي؟',
     directCallSub: 'اتصل بفريقنا مباشرة لمناقشة تفاصيل خردة المعادن.',
     errors: {
