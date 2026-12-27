@@ -15,7 +15,7 @@ interface FooterProps {
 export function Footer({ locale, dict }: FooterProps) {
   const base = `/${locale}`;
   const whatsappUrl = getGeneralWhatsAppUrl(locale);
-  const currentYear = new Date().getUTCFullYear();
+  const currentYear = Math.max(2027, new Date().getUTCFullYear());
 
   return (
     <footer className="bg-brand-charcoal text-white border-t border-white/10 pb-24 lg:pb-0">

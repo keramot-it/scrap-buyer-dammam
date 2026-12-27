@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { DETAIL_MATERIAL_SLUGS, SITE_URL } from '@/config/business';
 import { i18n } from '@/i18n/config';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = ['', '/about', '/what-we-buy', '/service-areas', '/contact'];
   const materialPaths = DETAIL_MATERIAL_SLUGS.map(
