@@ -103,6 +103,8 @@ export function Header({ locale, dict }: HeaderProps) {
             <div className="flex items-center gap-5">
               <a
                 href={BUSINESS_CONFIG.telHref}
+                data-track="phone"
+                data-cta-location="header_top_bar"
                 className="inline-flex items-center gap-1.5 text-white/90 transition-colors hover:text-brand-orange-soft"
               >
                 <Phone
@@ -118,6 +120,8 @@ export function Header({ locale, dict }: HeaderProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track="whatsapp"
+                data-cta-location="header"
                 className="inline-flex items-center gap-1.5 text-white/90 transition-colors hover:text-brand-orange-soft"
               >
                 <MessageCircle
@@ -335,6 +339,8 @@ export function Header({ locale, dict }: HeaderProps) {
 
               <a
                 href={BUSINESS_CONFIG.telHref}
+                data-track="phone"
+                data-cta-location="header"
                 className="hidden min-h-[44px] items-center gap-2 rounded-industrial bg-brand-green px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-green-mid lg:inline-flex"
               >
                 <Phone

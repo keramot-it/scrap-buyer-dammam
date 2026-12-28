@@ -34,6 +34,8 @@ function renderAnswerWithLtrContacts(answer: string) {
           key={i}
           href={BUSINESS_CONFIG.telHref}
           dir="ltr"
+          data-track="phone"
+          data-cta-location="faq"
           className="inline-block font-bold text-brand-green underline underline-offset-2 tabular-nums hover:text-brand-orange-deep"
         >
           {part}
@@ -48,6 +50,8 @@ function renderAnswerWithLtrContacts(answer: string) {
           target="_blank"
           rel="noopener noreferrer"
           dir="ltr"
+          data-track="whatsapp"
+          data-cta-location="faq"
           className="inline-block font-bold text-brand-green underline underline-offset-2 hover:text-brand-orange-deep"
         >
           {part}

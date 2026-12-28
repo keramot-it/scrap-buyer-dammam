@@ -50,6 +50,8 @@ export function FloatingWhatsApp({ locale, label }: FloatingWhatsAppProps) {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-track="whatsapp"
+      data-cta-location="floating_whatsapp"
       aria-label={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}

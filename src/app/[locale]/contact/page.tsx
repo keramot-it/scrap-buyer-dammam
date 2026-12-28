@@ -96,6 +96,8 @@ export default async function ContactPage({
               </div>
               <a
                 href={BUSINESS_CONFIG.telHref}
+                data-track="phone"
+                data-cta-location="contact_page"
                 className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-industrial bg-brand-green px-4 text-sm font-bold text-white transition-colors hover:bg-brand-green-mid"
               >
                 <Phone className="h-4 w-4 text-brand-orange" aria-hidden="true" />
@@ -122,6 +124,8 @@ export default async function ContactPage({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track="whatsapp"
+                data-cta-location="contact_page"
                 className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-industrial bg-brand-orange px-4 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -163,6 +167,8 @@ export default async function ContactPage({
               href={BUSINESS_CONFIG.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-track="facebook"
+              data-cta-location="contact_page"
               className="inline-flex min-h-[42px] items-center gap-2 rounded-industrial border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white sm:text-sm"
             >
               <span>{dict.common.visitFacebook}</span>

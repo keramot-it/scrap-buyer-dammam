@@ -77,6 +77,8 @@ export function Hero({ locale, dict }: HeroProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-track="whatsapp"
+              data-cta-location="hero"
               className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-industrial bg-brand-orange px-6 py-3.5 text-base font-extrabold text-brand-charcoal shadow-elevated transition-all duration-200 hover:bg-brand-orange-hover"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -89,6 +91,8 @@ export function Hero({ locale, dict }: HeroProps) {
 
             <a
               href={BUSINESS_CONFIG.telHref}
+              data-track="phone"
+              data-cta-location="hero"
               className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-industrial border border-white/30 bg-brand-charcoal/55 px-6 py-3.5 text-base font-bold text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-white hover:text-brand-charcoal"
             >
               <Phone
@@ -108,6 +112,8 @@ export function Hero({ locale, dict }: HeroProps) {
               <a
                 href={BUSINESS_CONFIG.telHref}
                 dir="ltr"
+                data-track="phone"
+                data-cta-location="hero_phone_strip"
                 className="mt-0.5 inline-block text-lg font-extrabold tabular-nums text-white transition-colors hover:text-brand-orange-soft sm:text-xl"
               >
                 {BUSINESS_CONFIG.displayPhoneNumber}

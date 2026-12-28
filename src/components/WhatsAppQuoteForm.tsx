@@ -24,6 +24,11 @@ import {
   buildQuoteWhatsAppMessage,
   buildWhatsAppUrl,
 } from '@/lib/whatsapp';
+import {
+  normalizeCity,
+  normalizeScrapType,
+  trackEvent,
+} from '@/lib/gtm';
 import { cn } from '@/lib/utils';
 
 interface WhatsAppQuoteFormProps {
@@ -55,6 +60,38 @@ export function WhatsAppQuoteForm({
 
   const scrapTypeRef = useRef<HTMLSelectElement>(null);
   const cityRef = useRef<HTMLSelectElement>(null);
+  const hasStartedRef = useRef(false);
+  const lastTrackedQtyRef = useRef<string>('');
+
+  const markFormStarted = () => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent('quote_form_start', {
+        form_id: 'quote_form',
+      });
+    }
+  };
+
+  const trackQuantityUpdate = (
+    rawQty: string,
+    qtyUnit: 'kg' | 'ton' | 'unsure'
+  ) => {
+    const trimmed = rawQty.trim();
+    const numericQty =
+      qtyUnit === 'unsure' || !trimmed ? undefined : Number(trimmed);
+    if (numericQty !== undefined && Number.isNaN(numericQty)) return;
+    if (qtyUnit !== 'unsure' && numericQty === undefined) return;
+
+    const signature = `${numericQty ?? 'unsure'}|${qtyUnit}`;
+    if (lastTrackedQtyRef.current === signature) return;
+    lastTrackedQtyRef.current = signature;
+
+    trackEvent('quote_quantity_change', {
+      ...(numericQty !== undefined ? { quantity: numericQty } : {}),
+      quantity_unit: qtyUnit,
+      form_id: 'quote_form',
+    });
+  };
 
   const f = dict.quoteForm;
 
@@ -122,6 +159,34 @@ export function WhatsAppQuoteForm({
     });
 
     const url = buildWhatsAppUrl(formattedMessage);
+
+    const normalizedScrapType = normalizeScrapType(scrapType);
+    const normalizedCity = normalizeCity(city);
+    const trimmedQty = quantity.trim();
+    const parsedQuantity =
+      unit === 'unsure' || !trimmedQty ? undefined : Number(trimmedQty);
+    const validQuantity =
+      parsedQuantity !== undefined && !Number.isNaN(parsedQuantity)
+        ? parsedQuantity
+        : undefined;
+
+    trackEvent('quote_form_submit', {
+      form_id: 'quote_form',
+      scrap_type: normalizedScrapType,
+      service_city: normalizedCity,
+      ...(validQuantity !== undefined ? { quantity: validQuantity } : {}),
+      quantity_unit: unit,
+    });
+
+    trackEvent('generate_lead', {
+      form_id: 'quote_form',
+      lead_method: 'whatsapp',
+      scrap_type: normalizedScrapType,
+      service_city: normalizedCity,
+      ...(validQuantity !== undefined ? { quantity: validQuantity } : {}),
+      quantity_unit: unit,
+    });
+
     setReadyUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -256,6 +321,8 @@ export function WhatsAppQuoteForm({
                 <p className="mt-1 text-sm text-white/80">{f.directCallSub}</p>
                 <a
                   href={BUSINESS_CONFIG.telHref}
+                  data-track="phone"
+                  data-cta-location="quote_form"
                   className="mt-3 inline-flex items-center gap-2.5 text-lg font-extrabold text-white transition-colors hover:text-brand-orange-soft"
                 >
                   <Phone
@@ -271,7 +338,13 @@ export function WhatsAppQuoteForm({
 
             {/* Right / End Interactive Form */}
             <div className="p-6 sm:p-10 lg:col-span-7">
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form
+                data-track-form="quote"
+                onSubmit={handleSubmit}
+                onFocusCapture={markFormStarted}
+                noValidate
+                className="space-y-5"
+              >
                 {/* Name (Optional) */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -322,11 +395,19 @@ export function WhatsAppQuoteForm({
                       <select
                         ref={scrapTypeRef}
                         id={`${idPrefix}-scrap-type`}
-                        name="scrapType"
+                        name="scrap_type"
                         required
                         value={scrapType}
                         onChange={(e) => {
-                          setScrapType(e.target.value);
+                          const nextValue = e.target.value;
+                          markFormStarted();
+                          setScrapType(nextValue);
+                          if (nextValue) {
+                            trackEvent('scrap_type_select', {
+                              scrap_type: normalizeScrapType(nextValue),
+                              form_id: 'quote_form',
+                            });
+                          }
                           if (readyUrl) setReadyUrl(null);
                           if (errors.scrapType) {
                             setErrors((prev) => ({ ...prev, scrapType: undefined }));
@@ -387,11 +468,19 @@ export function WhatsAppQuoteForm({
                       <select
                         ref={cityRef}
                         id={`${idPrefix}-city`}
-                        name="city"
+                        name="service_city"
                         required
                         value={city}
                         onChange={(e) => {
-                          setCity(e.target.value);
+                          const nextValue = e.target.value;
+                          markFormStarted();
+                          setCity(nextValue);
+                          if (nextValue) {
+                            trackEvent('city_select', {
+                              service_city: normalizeCity(nextValue),
+                              form_id: 'quote_form',
+                            });
+                          }
                           if (readyUrl) setReadyUrl(null);
                           if (errors.city) {
                             setErrors((prev) => ({ ...prev, city: undefined }));
@@ -450,12 +539,18 @@ export function WhatsAppQuoteForm({
                     <input
                       id={`${idPrefix}-quantity`}
                       name="quantity"
-                      type="text"
+                      type="number"
+                      min="0"
+                      step="any"
                       inputMode="decimal"
                       value={quantity}
                       onChange={(e) => {
+                        markFormStarted();
                         setQuantity(e.target.value);
                         if (readyUrl) setReadyUrl(null);
+                      }}
+                      onBlur={(e) => {
+                        trackQuantityUpdate(e.target.value, unit);
                       }}
                       placeholder={f.quantityPlaceholder}
                       disabled={unit === 'unsure'}
@@ -477,8 +572,11 @@ export function WhatsAppQuoteForm({
                         value={unit}
                         onChange={(e) => {
                           const next = e.target.value as 'kg' | 'ton' | 'unsure';
+                          markFormStarted();
                           setUnit(next);
+                          const nextQty = next === 'unsure' ? '' : quantity;
                           if (next === 'unsure') setQuantity('');
+                          trackQuantityUpdate(nextQty, next);
                           if (readyUrl) setReadyUrl(null);
                         }}
                         className="h-12 w-full appearance-none rounded-industrial border border-brand-input-border bg-brand-offwhite/60 ps-4 pe-10 text-sm text-brand-charcoal transition-colors focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
@@ -566,6 +664,8 @@ export function WhatsAppQuoteForm({
                       href={readyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-track="whatsapp"
+                      data-cta-location="quote_form_fallback"
                       className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-industrial bg-brand-green px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-green-mid"
                     >
                       <span>{f.whatsappReadyCta}</span>

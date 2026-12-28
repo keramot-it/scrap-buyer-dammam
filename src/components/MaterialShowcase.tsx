@@ -134,6 +134,9 @@ export function MaterialShowcase({
                     href={otherWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track="request_price"
+                    data-scrap-type="other_metal"
+                    data-cta-location="material_section_other"
                     className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-industrial bg-brand-orange px-6 py-3 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -25,6 +25,7 @@ import {
   serializeJsonLd,
 } from '@/lib/seo';
 import { getMaterialWhatsAppUrl } from '@/lib/whatsapp';
+import { normalizeScrapType } from '@/lib/gtm';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { WhatsAppQuoteForm } from '@/components/WhatsAppQuoteForm';
 import { ContactCTA } from '@/components/ContactCTA';
@@ -88,6 +89,7 @@ export default async function MaterialDetailPage({
   if (!category) notFound();
 
   const whatsappUrl = getMaterialWhatsAppUrl(locale, detail.title);
+  const normalizedScrapType = normalizeScrapType(slug);
   const otherMaterials = DETAIL_MATERIAL_SLUGS.filter((s) => s !== slug);
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -148,6 +150,9 @@ export default async function MaterialDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="request_price"
+                  data-scrap-type={normalizedScrapType}
+                  data-cta-location="material_detail_hero"
                   className="group inline-flex min-h-[50px] items-center gap-2 rounded-industrial bg-brand-orange px-6 py-3 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -159,6 +164,9 @@ export default async function MaterialDetailPage({
                 </a>
                 <a
                   href={BUSINESS_CONFIG.telHref}
+                  data-track="phone"
+                  data-scrap-type={normalizedScrapType}
+                  data-cta-location="material_detail_hero"
                   className="inline-flex min-h-[50px] items-center gap-2 rounded-industrial border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-brand-charcoal"
                 >
                   <Phone className="h-4 w-4 text-brand-orange shrink-0" aria-hidden="true" />
@@ -313,6 +321,8 @@ export default async function MaterialDetailPage({
         whatsappHref={whatsappUrl}
         customHeading={detail.ctaHeading}
         customDescription={detail.ctaBody}
+        ctaLocation="material_detail_cta"
+        scrapType={normalizedScrapType}
       />
     </>
   );

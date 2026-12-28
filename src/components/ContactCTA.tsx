@@ -11,6 +11,8 @@ interface ContactCTAProps {
   whatsappHref?: string;
   customHeading?: string;
   customDescription?: string;
+  ctaLocation?: string;
+  scrapType?: string;
 }
 
 export function ContactCTA({
@@ -19,6 +21,8 @@ export function ContactCTA({
   whatsappHref,
   customHeading,
   customDescription,
+  ctaLocation = 'final_cta',
+  scrapType,
 }: ContactCTAProps) {
   const url = whatsappHref ?? getGeneralWhatsAppUrl(locale);
 
@@ -59,6 +63,9 @@ export function ContactCTA({
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track="whatsapp"
+                data-cta-location={ctaLocation}
+                data-scrap-type={scrapType}
                 className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-industrial bg-brand-orange px-7 py-3.5 text-base font-extrabold text-brand-charcoal shadow-elevated transition-colors hover:bg-brand-orange-hover sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -71,6 +78,9 @@ export function ContactCTA({
 
               <a
                 href={BUSINESS_CONFIG.telHref}
+                data-track="phone"
+                data-cta-location={ctaLocation}
+                data-scrap-type={scrapType}
                 className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-industrial border border-white/30 bg-brand-charcoal/50 px-7 py-3.5 text-base font-bold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-brand-charcoal sm:w-auto"
               >
                 <Phone className="h-4 w-4 shrink-0 text-brand-orange-soft" aria-hidden="true" />

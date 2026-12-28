@@ -26,6 +26,8 @@ export function MobileContactBar({
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
         <a
           href={BUSINESS_CONFIG.telHref}
+          data-track="phone"
+          data-cta-location="mobile_sticky_bar"
           className="flex min-h-[48px] items-center justify-center gap-2 rounded-industrial bg-brand-green px-3 text-sm font-bold text-white transition-colors active:bg-brand-green-mid"
         >
           <Phone className="h-4 w-4 shrink-0 text-brand-orange" aria-hidden="true" />
@@ -35,6 +37,8 @@ export function MobileContactBar({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-cta-location="mobile_sticky_bar"
           className="flex min-h-[48px] items-center justify-center gap-2 rounded-industrial bg-brand-orange px-3 text-sm font-extrabold text-brand-charcoal transition-colors active:bg-brand-orange-hover"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

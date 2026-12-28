@@ -122,6 +122,8 @@ export default async function AboutPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="whatsapp"
+                  data-cta-location="about_page"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-industrial bg-brand-orange px-6 py-3 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -129,6 +131,8 @@ export default async function AboutPage({
                 </a>
                 <a
                   href={BUSINESS_CONFIG.telHref}
+                  data-track="phone"
+                  data-cta-location="about_page"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-industrial border border-brand-green bg-white px-6 py-3 text-sm font-bold text-brand-green transition-colors hover:bg-brand-green hover:text-white"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -302,6 +306,9 @@ export default async function AboutPage({
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track="request_price"
+                        data-scrap-type="other_metal"
+                        data-cta-location="about_materials"
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-orange-deep"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />

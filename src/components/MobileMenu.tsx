@@ -276,6 +276,8 @@ export function MobileMenu({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-track="whatsapp"
+            data-cta-location="mobile_menu"
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-industrial bg-brand-orange px-4 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -283,6 +285,8 @@ export function MobileMenu({
           </a>
           <a
             href={BUSINESS_CONFIG.telHref}
+            data-track="phone"
+            data-cta-location="mobile_menu"
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-industrial bg-brand-green px-4 text-sm font-bold text-white transition-colors hover:bg-brand-green-mid"
           >
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />

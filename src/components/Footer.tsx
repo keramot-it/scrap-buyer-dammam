@@ -122,6 +122,8 @@ export function Footer({ locale, dict }: FooterProps) {
               <li>
                 <a
                   href={BUSINESS_CONFIG.telHref}
+                  data-track="phone"
+                  data-cta-location="footer"
                   className="group flex items-start gap-3 text-white/85 transition-colors hover:text-white"
                 >
                   <Phone
@@ -147,6 +149,8 @@ export function Footer({ locale, dict }: FooterProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="whatsapp"
+                  data-cta-location="footer"
                   className="group flex items-start gap-3 text-white/85 transition-colors hover:text-white"
                 >
                   <MessageCircle
@@ -169,6 +173,8 @@ export function Footer({ locale, dict }: FooterProps) {
                   href={BUSINESS_CONFIG.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="facebook"
+                  data-cta-location="footer"
                   className="group flex items-start gap-3 text-white/85 transition-colors hover:text-white"
                 >
                   <ExternalLink

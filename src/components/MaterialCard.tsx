@@ -4,6 +4,7 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 import type { Locale, ScrapCategoryConfig } from '@/config/business';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import { getMaterialWhatsAppUrl } from '@/lib/whatsapp';
+import { normalizeScrapType } from '@/lib/gtm';
 import { cn } from '@/lib/utils';
 
 interface MaterialCardProps {
@@ -109,6 +110,9 @@ export function MaterialCard({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-track="request_price"
+            data-scrap-type={normalizeScrapType(category.id)}
+            data-cta-location="material_section"
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-industrial border border-brand-green/20 bg-brand-offwhite px-3.5 py-1.5 text-xs font-bold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

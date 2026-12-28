@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Globe } from 'lucide-react';
 import type { Locale } from '@/config/business';
 import { LOCALE_COOKIE } from '@/i18n/config';
+import { trackEvent } from '@/lib/gtm';
 import { cn } from '@/lib/utils';
 
 interface LanguageSwitcherProps {
@@ -35,6 +36,10 @@ export function LanguageSwitcher({
 
   const handleClick = () => {
     document.cookie = `${LOCALE_COOKIE}=${targetLocale}; path=/; max-age=31536000; SameSite=Lax`;
+    trackEvent('language_switch', {
+      language_from: locale,
+      language_to: targetLocale,
+    });
   };
 
   return (

@@ -25,6 +25,7 @@ import {
   serializeJsonLd,
 } from '@/lib/seo';
 import { getCityWhatsAppUrl } from '@/lib/whatsapp';
+import { normalizeCity } from '@/lib/gtm';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ServiceAreas } from '@/components/ServiceAreas';
 import { QuoteSteps } from '@/components/QuoteSteps';
@@ -172,6 +173,9 @@ export default async function ServiceAreasPage({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track="whatsapp"
+                        data-service-city={normalizeCity(area.id)}
+                        data-cta-location="service_areas_detail"
                         className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-industrial bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover"
                       >
                         <MessageCircle
@@ -182,6 +186,9 @@ export default async function ServiceAreasPage({
                       </a>
                       <a
                         href={BUSINESS_CONFIG.telHref}
+                        data-track="phone"
+                        data-service-city={normalizeCity(area.id)}
+                        data-cta-location="service_areas_detail"
                         className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-industrial border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white"
                       >
                         <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

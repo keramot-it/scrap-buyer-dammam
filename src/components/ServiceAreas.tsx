@@ -2,6 +2,7 @@ import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS_CONFIG, type Locale } from '@/config/business';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import { getCityWhatsAppUrl } from '@/lib/whatsapp';
+import { normalizeCity } from '@/lib/gtm';
 import { Reveal } from './MotionPrimitives';
 
 interface ServiceAreasProps {
@@ -225,6 +226,9 @@ export function ServiceAreas({ locale, dict }: ServiceAreasProps) {
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track="whatsapp"
+                        data-service-city={normalizeCity(area.id)}
+                        data-cta-location="service_areas"
                         className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 self-start rounded-industrial bg-brand-orange px-5 py-2.5 text-sm font-extrabold text-brand-charcoal transition-colors hover:bg-brand-orange-hover sm:self-center"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
